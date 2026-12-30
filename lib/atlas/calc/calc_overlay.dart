@@ -337,10 +337,20 @@ class const _AnswerText(final _Answer answer) extends StatelessWidget {
     final latex = result.latex;
     final size = CalcOverlay._resultSize(line);
     if (latex == null) {
-      return Text(
-        '?',
-        semanticsLabel: 'Calcul non lu',
-        style: TextStyle(fontSize: size * 0.8, color: colors.outline),
+      return ListenableBuilder(
+        listenable: InkTexFiles.instance,
+        builder: (context, _) => switch (InkTexFiles.instance.progress) {
+          null => Text(
+            '?',
+            semanticsLabel: 'Calcul non lu',
+            style: TextStyle(fontSize: size * 0.8, color: colors.outline),
+          ),
+          // the first time: it's read once this is over
+          final progress => Text(
+            'Téléchargement : ${(progress * 100).round()} %',
+            style: TextStyle(fontSize: size * 0.4, color: colors.outline),
+          ),
+        },
       );
     }
     return Row(

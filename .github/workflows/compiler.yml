@@ -1,7 +1,7 @@
 name: Compiler Ardoise
 
-# À chaque envoi, l'app est compilée pour Windows, Mac et Android, et une leçon
-# est jouée sur Windows et sur Mac avec un faux prof. Une étiquette « v… » met
+# À chaque envoi, l'app est compilée pour Windows, Mac, Linux et Android, et une
+# leçon est jouée sur les trois ordinateurs avec un faux prof. Une étiquette « v… » met
 # les fichiers dans une version GitHub, en brouillon : une personne la publie.
 on:
   workflow_dispatch:
@@ -9,7 +9,7 @@ on:
       appareil:
         description: Pour quel appareil
         type: choice
-        options: [tous, windows, mac, android]
+        options: [tous, windows, mac, linux, android]
   push:
     branches: [main]
     tags: ["v*"]
@@ -108,6 +108,64 @@ jobs:
           name: Ardoise-Mac
           path: Ardoise-Mac.zip
 
+  linux:
+    if: contains(fromJSON('["", "tous", "linux"]'), inputs.appareil || '')
+    # le plus ancien Ubuntu où l'app doit marcher : elle marche aussi sur les suivants
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2
+        with:
+          flutter-version: ${{ env.FLUTTER }}
+          cache: true
+      - run: flutter config --no-cli-animations
+      - name: Prendre ce que Linux demande
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            clang cmake ninja-build pkg-config lld libgtk-3-dev liblzma-dev libsecret-1-dev \
+            libjsoncpp-dev libwebkit2gtk-4.1-dev libstdc++-14-dev libasound2-dev \
+            libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev libcurl4-openssl-dev \
+            libblkid-dev libunwind-dev libayatana-appindicator3-dev \
+            dpkg-dev xvfb xauth xdotool imagemagick dbus-x11 gnome-keyring libgl1-mesa-dri
+      - name: Jouer une leçon
+        env:
+          ARDOISE_PHOTOS: ${{ github.workspace }}/photos
+          LIBGL_ALWAYS_SOFTWARE: "1"
+          GDK_BACKEND: x11
+        run: |
+          mkdir -p photos
+          dbus-run-session -- xvfb-run -a -s '-screen 0 1400x900x24 +extension GLX' bash -ec '
+            echo -n essai | gnome-keyring-daemon --unlock --components=secrets > /dev/null
+            (until [ -f photos/ecran-pret ]; do sleep .5; done; import -window root photos/ecran.png) &
+            flutter test integration_test -d linux'
+      - run: flutter build linux --release
+      - run: scripts/linux-deb.sh
+      - name: L'installer et l'ouvrir
+        env:
+          LIBGL_ALWAYS_SOFTWARE: "1"
+          GDK_BACKEND: x11
+        run: |
+          sudo apt-get install -y --no-install-recommends ./Ardoise-Linux.deb
+          dbus-run-session -- xvfb-run -a -s '-screen 0 1400x900x24 +extension GLX' bash -ec '
+            ardoise & app=$!
+            for i in $(seq 60); do xdotool search --onlyvisible --name "^Ardoise$" && break; sleep 1; done
+            sleep 8; import -window root photos/installee.png
+            kill -0 $app; kill $app'
+      - name: Garder les photos
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: lecon-linux
+          path: photos
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: Ardoise-Linux
+          path: Ardoise-Linux.deb
+
   android:
     if: contains(fromJSON('["", "tous", "android"]'), inputs.appareil || '')
     runs-on: ubuntu-latest
@@ -155,7 +213,7 @@ jobs:
 
   version:
     if: startsWith(github.ref, 'refs/tags/v')
-    needs: [windows, mac, android]
+    needs: [windows, mac, linux, android]
     runs-on: ubuntu-latest
     permissions:
       contents: write

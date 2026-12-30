@@ -190,6 +190,19 @@ void main() {
     expect(formulas.asked, 1);
   });
 
+  testWidgets('says that what reads is on its way', (tester) async {
+    addTearDown(() => InkTexFiles.instance = InkTexFiles());
+    final files = InkTexFiles.instance = InkTexFiles()..progress = .424;
+    await show(tester, _page(), 'illisible');
+    expect(find.text('Téléchargement : 42 %'), findsOneWidget);
+    expect(find.text('?'), findsNothing);
+
+    files.progress = null;
+    await tester.runAsync(files.load); // it tells
+    await tester.pump();
+    expect(find.text('?'), findsOneWidget);
+  });
+
   testWidgets('what could not be read is read once InkTeX is there', (
     tester,
   ) async {

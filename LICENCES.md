@@ -29,7 +29,7 @@ Ardoise est publiée sous [GNU GPL, version 3](LICENSE.md). Elle est construite 
 | [ONNX Runtime](https://onnxruntime.ai) | à la compilation | MIT, [texte](assets/licences/onnxruntime.txt) |
 | [ZXing Android Embedded](https://github.com/journeyapps/zxing-android-embedded) | à la compilation, Android | Apache-2.0 |
 | WebView2 de Microsoft | à la compilation, Windows | les conditions de Microsoft |
-| [InkTeX](https://github.com/Wosca/inktex), © 2026 Oscar Laredo | son modèle, téléchargé pour lire les calculs écrits à la main | MIT, [texte](assets/licences/inktex.txt) |
+| [InkTeX](https://github.com/Wosca/inktex), © 2026 Oscar Laredo | son modèle, téléchargé pour lire les calculs écrits à la main | MIT selon son auteur, [texte](assets/licences/inktex.txt). Il a appris en partie sur des données réservées à un usage non commercial : [à vérifier](https://github.com/Wosca/inktex#license) avant tout usage commercial |
 | [Alpine Linux](https://alpinelinux.org) | téléchargé si tu installes Claude Code sur Android | selon chaque programme |
 | Claude Code | téléchargé chez Anthropic, sans être modifié | [conditions d'Anthropic](https://code.claude.com/docs/en/legal-and-compliance) |
 

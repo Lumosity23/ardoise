@@ -64,6 +64,15 @@ android {
         jniLibs.pickFirsts.add("lib/*/libc++_shared.so")
         // Atlas: proot is a program, it has to be a file of its own once installed
         jniLibs.useLegacyPackaging = true
+        // Atlas: some libraries come for processors the app wasn't built for. A device with
+        // one of them would take them for the whole app, and not find Flutter.
+        val built = (project.findProperty("target-platform") as String?)?.split(",")
+        for ((platform, abi) in mapOf(
+            "android-arm" to "armeabi-v7a", "android-arm64" to "arm64-v8a", "android-x64" to "x86_64",
+        )) {
+            if (built != null && platform !in built) jniLibs.excludes.add("lib/$abi/**")
+        }
+        jniLibs.excludes.add("lib/x86/**")
     }
 }
 

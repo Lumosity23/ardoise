@@ -93,7 +93,15 @@ void main() {
     await tester.runAsync(
       () => Future<void>.delayed(const Duration(seconds: 3)),
     );
-    if (photos != null) File('$photos/ecran-pret').writeAsStringSync('');
+    if (photos != null) {
+      File('$photos/ecran-pret').writeAsStringSync('');
+      // the time to take it, with the screen still being drawn
+      final since = DateTime.now();
+      await _until(
+        tester,
+        () => DateTime.now().difference(since) > const Duration(seconds: 3),
+      );
+    }
 
     // the student writes, and the teacher sees it
     board.receive([

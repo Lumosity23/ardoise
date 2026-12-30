@@ -46,13 +46,14 @@ Prends le fichier de ton appareil dans la page [Versions](https://github.com/Lum
 |---|---|---|
 | Windows 10 ou 11 | `Ardoise-Windows.exe` | Windows prévient que l'éditeur est inconnu : « Informations complémentaires », puis « Exécuter quand même ». |
 | Mac | `Ardoise-Mac.zip` | Ouvre l'app une fois, puis va dans Réglages, « Confidentialité et sécurité », « Ouvrir quand même ». |
+| Linux : Ubuntu 24.04, Mint 22, Pop!_OS 24.04, Debian 13, ou plus récent | `Ardoise-Linux.deb` | `sudo apt install ./Ardoise-Linux.deb`, dans le dossier où il est. |
 | Android | `Ardoise-Android.apk` | Autorise ton navigateur à installer des apps. |
 
 L'iPhone et l'iPad viendront plus tard.
 
 ## Les mises à jour
 
-Ardoise te prévient quand il y a du nouveau, et dit ce qui change. Tu touches « Mettre à jour », et c'est tout : tes notes ne bougent pas. Tu peux aussi regarder dans les Paramètres, « Mises à jour ».
+Ardoise te prévient quand il y a du nouveau, et dit ce qui change. Tu touches « Mettre à jour », et c'est tout : tes notes ne bougent pas. Tu peux aussi regarder dans les Paramètres, « Mises à jour ». Sur Linux, pas encore : reprends le fichier `.deb` à chaque version.
 
 Pour le savoir, l'app lit la page des versions sur GitHub. Elle n'y envoie rien de toi.
 
@@ -62,7 +63,7 @@ Pour le savoir, l'app lit la page des versions sur GitHub. Elle n'y envoie rien 
 
 | Avec | Où |
 |---|---|
-| Ton abonnement Claude | par Claude Code. Sur Android, l'app l'installe pour toi. Sur Windows et Mac, tu l'[installes](https://code.claude.com/docs/fr/setup) d'abord |
+| Ton abonnement Claude | par Claude Code. Sur Android, l'app l'installe pour toi. Sur un ordinateur, tu l'[installes](https://code.claude.com/docs/fr/setup) d'abord |
 | Ton abonnement ChatGPT | tu te connectes sur la page d'OpenAI. Un compte gratuit ne suffit pas |
 | Une clé d'API | OpenRouter, Anthropic, OpenAI, Mistral, DeepSeek, Groq, xAI : tu paies ce que tu utilises |
 | Un modèle sur ton ordinateur | Ollama : gratuit, et rien ne sort de chez toi |
@@ -102,7 +103,7 @@ Il faut [Flutter](https://docs.flutter.dev/get-started/install) 3.47.8.
 flutter run                                   # essayer
 flutter test                                  # les tests
 flutter test integration_test -d windows      # une leçon entière, avec un faux prof (ou macos, linux)
-flutter build windows                         # ou macos, apk
+flutter build windows                         # ou macos, linux, apk
 ```
 
 Sous Windows, lance d'abord `patches/pre/remove_permission_handler.sh`.
