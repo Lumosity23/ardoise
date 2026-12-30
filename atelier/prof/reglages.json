@@ -1,0 +1,44 @@
+{
+  "permissions": {
+    "defaultMode": "dontAsk",
+    "disableAutoMode": "disable",
+    "allow": [
+      "Bash(ardoise:*)",
+      "Read(~/cours/**)",
+      "Read(~/.cache/ardoise/**)",
+      "Edit(~/cours/**)",
+      "WebSearch"
+    ],
+    "deny": [
+      "Read(//lien/**)",
+      "Read(~/.claude/**)",
+      "Read(~/.claude.json)",
+      "Read(~/.config/**)",
+      "Edit(~/.claude/**)",
+      "Edit(~/.config/**)",
+      "Edit(~/.cache/**)"
+    ]
+  },
+  "statusLine": {
+    "type": "command",
+    "command": "node /app/prof/compteur.js"
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node /app/prof/gardien.js",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  },
+  "attribution": {
+    "commit": "",
+    "pr": ""
+  }
+}

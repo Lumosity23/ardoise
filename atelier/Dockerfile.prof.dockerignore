@@ -1,0 +1,7 @@
+*
+!assets/ardoise
+!atelier
+atelier/donnees
+atelier/.env
+atelier/test
+atelier/cours

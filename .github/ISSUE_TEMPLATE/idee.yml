@@ -1,0 +1,17 @@
+name: Une idée
+description: Ce qui manque, ou ce qui serait plus simple autrement
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: moment
+    attributes:
+      label: À quel moment ça t'aurait servi ?
+      placeholder: En cours de chimie, je voulais…
+    validations:
+      required: true
+  - type: textarea
+    id: idee
+    attributes:
+      label: Ton idée
+    validations:
+      required: true

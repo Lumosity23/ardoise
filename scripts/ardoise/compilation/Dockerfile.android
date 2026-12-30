@@ -1,0 +1,12 @@
+# Le même, avec de quoi compiler pour Android.
+FROM ardoise-compilation
+ARG NDK
+USER root
+RUN mkdir -p /opt/android && chown 1000 /opt/android
+USER 1000
+ENV ANDROID_HOME=/opt/android ANDROID_SDK_ROOT=/opt/android JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64
+RUN curl -fsSL https://dl.google.com/android/repository/commandlinetools-linux-13114758_latest.zip -o /tmp/outils.zip \
+ && unzip -q /tmp/outils.zip -d /tmp && mkdir -p $ANDROID_HOME/cmdline-tools && mv /tmp/cmdline-tools $ANDROID_HOME/cmdline-tools/latest && rm /tmp/outils.zip
+RUN yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses >/dev/null \
+ && $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --install "platform-tools" "platforms;android-36" "build-tools;36.0.0" "ndk;$NDK" "cmake;3.22.1" >/dev/null
+RUN flutter precache --android

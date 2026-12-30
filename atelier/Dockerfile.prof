@@ -1,0 +1,16 @@
+# Le prof : Claude Code, tel qu'Anthropic le publie, dans tmux. Lancé et fermé depuis l'app, il n'a que la commande « ardoise ».
+# Chacun s'y connecte avec son propre compte (voir installer.sh) ; la connexion reste dans donnees/prof, sur ton serveur.
+FROM node:24-bookworm-slim
+RUN apt-get update && apt-get install -y --no-install-recommends tmux ripgrep procps ca-certificates tini locales && sed -i 's/# fr_BE.UTF-8/fr_BE.UTF-8/' /etc/locale.gen && locale-gen && rm -rf /var/lib/apt/lists/*
+# change avec « ./installer.sh mettre-a-jour », pour prendre la dernière version
+ARG JOUR=0
+RUN echo "$JOUR" && npm install -g @anthropic-ai/claude-code && npm cache clean --force
+WORKDIR /app
+COPY atelier/package.json assets/ardoise/GUIDE.md ./
+COPY atelier/bin ./bin
+COPY atelier/prof ./prof
+RUN ln -s /app/bin/ardoise.js /usr/local/bin/ardoise && chmod +x bin/ardoise.js
+ENV NODE_ENV=production LANG=fr_BE.UTF-8 HOME=/home/prof ARDOISE_CONFIG=/lien DISABLE_AUTOUPDATER=1 TERM=xterm-256color
+USER 1000:1000
+HEALTHCHECK --interval=10s --timeout=5s --start-period=30s CMD node -e "fetch('http://127.0.0.1:7430/sante').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"
+ENTRYPOINT ["tini", "--", "node", "prof/sessions.js"]

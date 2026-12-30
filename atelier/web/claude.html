@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#fdfdfc">
+<link rel="icon" href="/web/icones/192.png">
+<link rel="manifest" href="/web/app.webmanifest">
+<link rel="stylesheet" href="/web/style.css">
+<link rel="stylesheet" href="/web/hall.css">
+<title>Claude — Ardoise</title>
+</head>
+<body class="hall claude">
+<div class="page">
+<header><h1>Claude</h1><span class="rang"><a class="voisin" href="/hall">Dossiers</a></span></header>
+<main>
+  <p class="presence" aria-live="polite"><i></i><b id="titre">…</b></p>
+  <p id="detail"></p>
+  <p class="modele" id="modele" hidden><label for="quel">Modèle de la nouvelle session</label> <select id="quel"><option value="haiku">Haiku : rapide et économe</option><option value="sonnet" selected>Sonnet : équilibré</option><option value="opus">Opus : le plus fort, consomme le plus</option></select></p>
+  <div class="choix">
+    <a class="voisin oui" id="vers-tableau" href="/" hidden>Aller au tableau</a>
+    <button type="button" class="oui" id="lancer" hidden>Lancer Claude</button>
+    <button type="button" id="relancer" hidden>Nouvelle session</button>
+    <button type="button" id="fermer" hidden>Fermer la session</button>
+  </div>
+  <p id="avis" role="status"></p>
+</main>
+</div>
+<script type="module" src="/web/claude.js"></script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Tes dossiers — Ardoise</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M4 25V8h9l3 4h12v13z' fill='none' stroke='%232b45c4' stroke-width='3' stroke-linejoin='round'/></svg>">
+<link rel="stylesheet" href="/web/style.css">
+<link rel="stylesheet" href="/web/hall.css">
+<link rel="manifest" href="/web/app.webmanifest">
+<meta name="theme-color" content="#fdfdfc">
+<link rel="apple-touch-icon" href="/web/icones/192.png">
+</head>
+<body class="hall">
+<header>
+  <nav id="chemin" aria-label="Où tu es"></nav>
+  <input id="cherche" type="search" placeholder="Chercher" aria-label="Chercher dans tous tes dossiers" autocomplete="off">
+</header>
+<main>
+  <div id="actions">
+    <button type="button" data-creer="ardoise">+ Ardoise</button>
+    <button type="button" data-creer="dossier">+ Dossier</button>
+    <label class="bouton">+ Fichier<input id="fichier" type="file" multiple accept=".pdf,.png,.jpg,.jpeg,.webp,.gif,.txt,.md"></label>
+  </div>
+  <p id="message" role="status" hidden></p>
+  <div id="grille"></div>
+  <section id="travail" hidden><h2>Quand tu as travaillé</h2><div></div></section>
+  <section id="appareils" hidden><h2>Tes appareils</h2><ul></ul><button type="button" id="ajouter-appareil">Ajouter un appareil</button> <button type="button" id="installer" hidden>Installer l’app ici</button></section>
+</main>
+<dialog id="fenetre"><form method="dialog"></form></dialog>
+<script type="module" src="/web/hall.js"></script>
+</body>
+</html>

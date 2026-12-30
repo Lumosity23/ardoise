@@ -1,0 +1,5 @@
+# tout ce qui est à toi : tes notes, tes tableaux, tes connexions
+donnees/
+cours/*
+!cours/LISEZ-MOI.md
+.env

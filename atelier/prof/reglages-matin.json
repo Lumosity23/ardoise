@@ -1,0 +1,25 @@
+{
+  "permissions": {
+    "defaultMode": "dontAsk",
+    "disableAutoMode": "disable",
+    "allow": [
+      "Bash(ardoise accueil)",
+      "Bash(ardoise bloc:*)",
+      "Bash(ardoise todo:*)",
+      "Bash(ardoise roadbook:*)",
+      "Bash(ardoise cartes)",
+      "Bash(ardoise eleve)",
+      "Bash(ardoise programme:*)",
+      "Read(~/cours/accueil/**)",
+      "Edit(~/cours/accueil/**)"
+    ],
+    "deny": [
+      "Read(//lien/**)",
+      "Read(~/.claude/**)",
+      "Read(~/.claude.json)",
+      "Read(~/.config/**)",
+      "Edit(~/.claude/**)",
+      "Edit(~/.config/**)"
+    ]
+  }
+}

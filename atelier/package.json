@@ -1,0 +1,10 @@
+{
+  "name": "ardoise-atelier",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Un tableau blanc infini que Claude pilote avec du code pour faire cours",
+  "bin": { "ardoise": "bin/ardoise.js" },
+  "engines": { "node": ">=24" },
+  "scripts": { "test": "node --test --test-concurrency=4 test/*.test.js" }
+}

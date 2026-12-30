@@ -1,0 +1,48 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><title>Ce qu’Ardoise sait faire</title>
+<!-- La source de panneau.png. Pour la refaire, depuis la racine du dépôt :
+     google-chrome --headless=new --hide-scrollbars --allow-file-access-from-files --force-device-scale-factor=2 --window-size=1280,1372 --screenshot=docs/images/panneau.png docs/images/panneau.html -->
+<style>
+@font-face{font-family:A;src:url(../../assets/google_fonts/Atkinson_Hyperlegible_Next/AtkinsonHyperlegibleNext-Regular.ttf);font-weight:400}
+@font-face{font-family:A;src:url(../../assets/google_fonts/Atkinson_Hyperlegible_Next/AtkinsonHyperlegibleNext-SemiBold.ttf);font-weight:600}
+@font-face{font-family:M;src:url(../../assets/google_fonts/Dekko/Dekko-Regular.ttf)}
+*{box-sizing:border-box;margin:0}
+body{width:1280px;height:1372px;padding:40px;background:#1b1e23;color:#23262b;font:400 21px/1.35 A;overflow:hidden}
+header{display:flex;align-items:center;gap:22px;height:84px;margin-bottom:28px;color:#f6f6f4}
+header img{width:76px}h1{font-size:46px;font-weight:600}
+main{display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:436px 368px 348px;gap:20px}
+section{grid-column:span 2;background:#fcfcfa;border-radius:24px;padding:24px 26px;display:flex;flex-direction:column;overflow:hidden}
+h2{font-size:27px;line-height:1.2;font-weight:600;margin-bottom:6px}p{color:#565c6b}
+.s{flex:1;display:flex;flex-direction:column;justify-content:center;gap:14px;margin-top:12px;font-family:M;font-size:31px;line-height:1.15}
+.l{display:flex;align-items:center;gap:14px;white-space:nowrap}
+.b{color:#2b45c4}.v{color:#8a35c0}
+.c{font:400 18px/1 A;background:#e6e9fb;color:#2b45c4;border-radius:99px;padding:8px 13px}
+.k{width:23px;height:23px;border:2.4px solid #23262b;border-radius:4px;display:inline-block;flex:none}
+.f{border:2.4px solid #23262b;border-radius:5px;padding:4px 11px}
+.prof{grid-column:span 4;background:#262a33;color:#f6f6f4;position:relative}.prof p{color:#c9cedb;width:240px}.prof h2{width:240px;font-size:33px}
+.prof img{position:absolute;left:304px;top:43px;width:464px;border-radius:14px}
+.plan .s{font-size:29px;gap:7px}.i{padding-left:30px}
+.carte{border:1.5px solid #dcdfe6;border-radius:14px;background:#fff;text-align:center;padding:16px;font:600 20px/1.3 A}.carte div{color:#2b45c4;font-weight:400;border-top:1.5px solid #e3e5ea;margin-top:11px;padding-top:11px}
+.bt{display:flex;gap:10px;font:600 17px/1 A}.bt span{flex:1;text-align:center;padding:12px 0;border-radius:10px;border:1.5px solid #dcdfe6;color:#2b45c4}.bt .p{background:#2b45c4;color:#fff;border-color:#2b45c4}
+.j{font:600 19px/1 A;gap:9px}.j .l{gap:12px}.j time{width:52px;color:#565c6b;font-weight:400;font-size:17px;text-align:right}.j b{flex:1;color:#fff;border-radius:10px;padding:14px;font-weight:600;display:flex;justify-content:space-between}
+svg{display:block}
+</style>
+<header><img src="logo-sombre.svg" alt=""><h1>Ce qu’Ardoise sait faire</h1></header>
+<main>
+<section class="prof"><h2>Un prof au tableau</h2><p>Il écrit, dessine, et te pose des questions. Tu réponds à la main. Il corrige.</p><p style="margin-top:14px">Avec l’IA que tu choisis, et seulement si tu en veux une.</p><img src="panneau-tableau.png" alt=""></section>
+<section class="plan"><h2>Fais le plan de ton cours</h2><p>Écris # devant un titre. Touche-le dans le plan : tu retrouves l’endroit.</p>
+<div class="s"><div>#&nbsp;Les acides</div><div>##&nbsp;Acides forts</div><div>##&nbsp;Acides faibles</div>
+<svg width="26" height="30" viewBox="0 0 26 30" fill="none" stroke="#2b45c4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="margin:3px 0"><path d="M13 3v23M4 17l9 9 9-9"/></svg>
+<div class="b">Les acides</div><div class="i">Acides forts</div><div class="i">Acides faibles</div></div></section>
+<section><h2>Des signes à la main</h2><p>Ardoise les comprend, et les range pour toi.</p>
+<div class="s"><div class="l"><span class="f">pH + pOH = 14</span><span class="c">Formules</span></div><div class="l"><span class="k"></span>Finir le labo<span class="c">À faire</span></div><div class="l">C’est quoi le pH ?<span class="c">Demander</span></div></div></section>
+<section><h2>Calcule en écrivant</h2><p>Écris un calcul, puis « = ». Le résultat arrive à côté.</p>
+<div class="s" style="font-size:36px"><div class="l">12,5 × 4 =<span class="b">50</span></div><div class="l">a = 7<span class="c">Il s’en souvient</span></div><div class="l">a × 3 =<span class="b">21</span></div></div></section>
+<section><h2>Des formes nettes</h2><p>Dessine, et garde le stylet posé : la forme se redresse.</p>
+<div class="s"><svg viewBox="0 0 340 170" width="100%" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><g stroke="#23262b"><path d="M70 14C42 12 17 28 15 48c-2 24 24 36 52 33 27-2 48-16 45-38C110 24 92 11 61 16"/><path d="M22 112c30 3 58-3 86 1 3 14-2 30 1 45-30 3-58-2-88 1-1-15 4-31 0-49"/></g><path d="M146 85h44m-13-12 13 12-13 12" stroke="#8a90a0"/><g stroke="#2b45c4"><ellipse cx="272" cy="47" rx="50" ry="34"/><rect x="226" y="112" width="92" height="48"/></g></svg></div></section>
+<section><h2>Des cartes pour réviser</h2><p>Ton prof en fait, ou toi.</p>
+<div class="s"><div class="carte">Par quoi finit le nom d’un&nbsp;alcool&nbsp;?<div>Par ol, comme l’éthanol.</div></div><div class="bt"><span>À revoir</span><span class="p">Je savais</span></div></div></section>
+<section><h2>Ta journée sur l’accueil</h2><p>Ton horaire et ce qu’il y a à faire.</p>
+<div class="s j"><div class="l"><time>8:30</time><b style="background:#7a443c">Chimie<span style="font-weight:400">Salle 12</span></b></div><div class="l"><time>10:45</time><b style="background:#76602f">Électronique<span style="font-weight:400">Labo 3</span></b></div><div class="l"><time>14:00</time><b style="background:#5b4d70">Analyse<span style="font-weight:400">Salle 4</span></b></div></div></section>
+<section><h2>Sur tous tes appareils</h2><p>Ton PC les relie. Tes notes restent chez toi.</p>
+<div class="s"><svg viewBox="0 0 340 150" width="100%" fill="none" stroke="#23262b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><rect x="106" y="16" width="128" height="84" rx="9" fill="#fff"/><path d="M88 118h164"/><rect x="8" y="48" width="58" height="80" rx="8" fill="#fff"/><rect x="284" y="54" width="42" height="74" rx="8" fill="#fff"/><g stroke="#2b45c4"><path d="M74 78h22M244 78h30" stroke-dasharray="1 9"/><path d="M150 76l20-40 20 40M156 62h28M27 98l10-20 10 20M30 91h14M297 101l8-17 8 17M300 95h10"/></g></svg></div></section>
+</main></html>

@@ -1,0 +1,17 @@
+{
+  "id": "/hall",
+  "name": "Ardoise",
+  "short_name": "Ardoise",
+  "description": "Tes tableaux de cours",
+  "lang": "fr",
+  "start_url": "/hall",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#fdfdfc",
+  "theme_color": "#fdfdfc",
+  "icons": [
+    { "src": "/web/icones/192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/web/icones/512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/web/icones/512-plein.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

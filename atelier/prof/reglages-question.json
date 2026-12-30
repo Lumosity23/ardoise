@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "defaultMode": "dontAsk",
+    "disableAutoMode": "disable",
+    "allow": [],
+    "deny": [
+      "Read(//lien/**)",
+      "Read(~/**)",
+      "Edit(~/**)",
+      "Write(~/**)",
+      "Bash"
+    ]
+  }
+}

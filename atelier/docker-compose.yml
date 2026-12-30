@@ -1,0 +1,52 @@
+# Ardoise-atelier. Ne le lance pas à la main la première fois : ./installer.sh prépare tout.
+# Rien n'est ouvert sur Internet. Tes appareils arrivent par Tailscale (réseau privé, chiffré), ou par ton propre nom de domaine.
+name: ardoise-atelier
+x-commun: &commun
+  restart: unless-stopped
+  user: "${ATELIER_UID:-1000}:${ATELIER_GID:-1000}"
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  logging: { driver: json-file, options: { max-size: "10m", max-file: "3" } }
+services:
+  # Le tableau, les notes, l'accueil.
+  ardoise:
+    <<: *commun
+    build: { context: .., dockerfile: atelier/Dockerfile }
+    mem_limit: 2g
+    environment:
+      TZ: ${FUSEAU:-Europe/Brussels}
+      ARDOISE_ZONE: ${FUSEAU:-Europe/Brussels}
+      ARDOISE_PUBLIC: ${ADRESSE:?lance ./installer.sh}
+      PROF_URL: http://prof:7430
+    volumes: ["./donnees/ardoise:/data", "./donnees/lien:/lien", "./cours:/cours:ro"]
+    # seulement pour cette machine : de quoi brancher ton propre serveur web si tu n'utilises pas Tailscale
+    ports: ["127.0.0.1:${PORT_LOCAL:-7420}:7420"]
+    # un nom à part : le conteneur de Tailscale porte celui de la machine, « ardoise », et s'appellerait lui-même
+    networks: { appareils: { aliases: [tableau.interne] }, prof: {} }
+  # Claude Code, avec ton compte. Il ne voit que l'Ardoise.
+  prof:
+    <<: *commun
+    build: { context: .., dockerfile: atelier/Dockerfile.prof, args: { JOUR: "${JOUR:-0}" } }
+    mem_limit: 2g
+    pids_limit: 300
+    environment: { TZ: "${FUSEAU:-Europe/Brussels}" }
+    volumes: ["./donnees/prof:/home/prof", "./donnees/lien:/lien:ro"]
+    depends_on: { ardoise: { condition: service_healthy } }
+    networks: [prof]
+  # L'adresse https de l'atelier, pour tes appareils seulement.
+  tailscale:
+    image: tailscale/tailscale:stable
+    profiles: [tailscale]
+    restart: unless-stopped
+    hostname: ${NOM:-ardoise}
+    environment:
+      TS_STATE_DIR: /etat
+      TS_USERSPACE: "true"
+      TS_AUTH_ONCE: "true"
+      TS_SERVE_CONFIG: /reglages/serve.json
+    volumes: ["./donnees/tailscale:/etat", "./tailscale:/reglages:ro"]
+    logging: { driver: json-file, options: { max-size: "10m", max-file: "3" } }
+    networks: [appareils]
+networks:
+  appareils: {}
+  prof: {}

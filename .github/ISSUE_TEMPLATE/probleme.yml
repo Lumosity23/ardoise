@@ -1,0 +1,47 @@
+name: Quelque chose ne va pas
+description: L'app se ferme, une page est blanche, le prof ne répond pas…
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Tout le monde peut lire ce message.** Pas de clé d'API, de lien d'atelier, de lien d'agenda ni de nom de personne, sur les photos non plus.
+  - type: textarea
+    id: quoi
+    attributes:
+      label: Que s'est-il passé ?
+      description: Et qu'est-ce que tu attendais ? Une photo de l'écran aide beaucoup.
+    validations:
+      required: true
+  - type: textarea
+    id: refaire
+    attributes:
+      label: Comment le refaire ?
+      placeholder: |
+        1. J'ouvre…
+        2. Je touche…
+  - type: dropdown
+    id: appareil
+    attributes:
+      label: Appareil
+      options: [Windows, Mac, Tablette Android, Téléphone Android, Autre]
+    validations:
+      required: true
+  - type: input
+    id: modele
+    attributes:
+      label: Modèle, système et stylet
+      placeholder: Galaxy Tab S9, Android 16, S Pen
+  - type: input
+    id: version
+    attributes:
+      label: Version d'Ardoise
+      description: En bas des Paramètres.
+      placeholder: v0.1.0-alpha.1 (1001)
+    validations:
+      required: true
+  - type: dropdown
+    id: prof
+    attributes:
+      label: Ton prof, si ça le concerne
+      options: [Abonnement Claude, Abonnement ChatGPT, Clé d'API, Ollama, Un atelier, Aucun]

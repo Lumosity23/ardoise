@@ -1,0 +1,10 @@
+# Where one symbol of the loader is from its start, which proot asks to know.
+execute_process(COMMAND "${READELF}" -s "${LOADER}" OUTPUT_VARIABLE symbols COMMAND_ERROR_IS_FATAL ANY)
+foreach(name _start pokedata_workaround)
+    if(NOT symbols MATCHES ":[ \t]+([0-9a-fA-F]+)[^\n]*[ \t]${name}\n")
+        message(FATAL_ERROR "${name} isn't in the loader")
+    endif()
+    set(${name} "0x${CMAKE_MATCH_1}")
+endforeach()
+math(EXPR offset "${pokedata_workaround} - ${_start}")
+file(WRITE "${OUTPUT}" "#include <unistd.h>\nconst ssize_t offset_to_pokedata_workaround=${offset};\n")

@@ -1,0 +1,9 @@
+# Un faux téléphone pour essayer l'app compilée.
+FROM ardoise-compilation-android
+USER root
+RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+      libpulse0 libnss3 libxcomposite1 libxcursor1 libxi6 libxtst6 libasound2t64 libxkbfile1 && rm -rf /var/lib/apt/lists/*
+USER 1000
+RUN $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --install "emulator" "system-images;android-36;google_apis;x86_64" >/dev/null
+RUN echo no | $ANDROID_HOME/cmdline-tools/latest/bin/avdmanager create avd -n essai -k "system-images;android-36;google_apis;x86_64" -d pixel_7 >/dev/null
+ENV PATH=/opt/android/platform-tools:/opt/android/emulator:$PATH
